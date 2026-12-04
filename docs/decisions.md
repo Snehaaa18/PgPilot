@@ -2,6 +2,14 @@
 
 Newest first. Each entry says what was decided, why, and what it rules out.
 
+## 2026-12-03: uv manages the Python project
+
+**Decided:** Use uv for the Python version, dependencies, virtual environment and lock file. Python 3.12.
+
+**Why:** One fast tool instead of several, and `uv.lock` makes every machine and CI install exactly the same versions, so statistical results can be compared between runs. It was already installed.
+
+**Rules out:** plain pip with requirements.txt, Poetry, conda.
+
 ## 2026-12-03: Expert mode planned for v2
 
 **Decided:** After v1, add an expert mode so data engineers and analysts can inspect the evidence behind findings, trace root causes, tune checks and run their own analyses. The DBA tools return there too.
