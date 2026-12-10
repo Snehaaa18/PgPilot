@@ -49,9 +49,9 @@ The north star, the scope test and the principles above are fixed. The stack and
 
 When a ticket needs a tool or library, compare a couple of options briefly, pick one, and record it in `docs/decisions.md` with the reason. Then add it to the list below. A new feature idea is welcome at any time if it passes the scope test.
 
-**Decided so far:** Python 3.12 managed with uv, and Postgres.
+**Decided so far:** Python 3.12 managed with uv, and Postgres 16 in Docker Compose (one database, schemas raw, staging, marts and pgpilot).
 
-**Starting points, not yet decided:** Docker Compose, FastMCP, dbt, scipy, statsmodels, PyMC. Demo data: the Olist Brazilian e-commerce dataset, replayed day by day by a data feed simulator.
+**Starting points, not yet decided:** FastMCP, dbt, scipy, statsmodels, PyMC. Demo data: the Olist Brazilian e-commerce dataset, replayed day by day by a data feed simulator.
 
 ## How we work
 

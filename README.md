@@ -21,4 +21,13 @@ Every change is planned, rehearsed on a copy, and applied only after a person ap
 
 ## Getting started
 
-Setup instructions will be added once the first part runs (ticket PG-1).
+You need [Docker](https://docs.docker.com/get-docker/) and [uv](https://docs.astral.sh/uv/).
+
+```bash
+cp .env.example .env        # then change POSTGRES_PASSWORD
+docker compose up -d        # starts Postgres 16
+docker compose ps           # wait until it says "healthy"
+uv sync                     # installs Python 3.12 and dependencies
+```
+
+The database has four schemas: `raw` (data as it arrived), `staging` (cleaned), `marts` (ready to report on) and `pgpilot` (PgPilot's own records). Schemas are created on the first start. To start over from an empty database, run `docker compose down -v`.
