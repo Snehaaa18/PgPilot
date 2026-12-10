@@ -2,6 +2,16 @@
 
 Newest first. Each entry says what was decided, why, and what it rules out.
 
+## 2026-12-10: Kiva is the main demo dataset, Indian CSR data is the second test
+
+**Decided:** Replace Olist with the Kiva microloans dataset from Kaggle as the main demo data. The data feed simulator replays Kiva loans day by day using their posted time. The Indian government's company CSR spending data (csr.gov.in / data.gov.in) is a second real dataset for testing the importer (PG-7) and deduplication (PG-14).
+
+**Why:** We want real data that is hard enough to design PgPilot for real use. Olist has been cleaned a lot already. Kiva has exact timestamps (needed for the simulator, freshness, drift and changepoints), several linked tables, free-text region names that don't match its poverty index table, several currencies, list-valued fields and borrower names to mask. The CSR data has yearly time detail only, so it cannot drive daily monitoring, but it has exactly the messiness a non-expert organization brings: one company spelled many ways, state and district spelling variations, sector names and columns that change between years, and amounts in lakhs and crores. Testing on two unrelated datasets keeps PgPilot from being tuned to one.
+
+**To confirm in PG-2:** Kiva's license terms, and which files and columns we actually get.
+
+**Rules out:** Olist as demo data.
+
 ## 2026-12-10: One Postgres database, separate schemas per layer
 
 **Decided:** Postgres 16 runs in Docker Compose. One database, `pgpilot`, holds four schemas: `raw` (data as it arrived), `staging` (cleaned by dbt), `marts` (tested, business-ready) and `pgpilot` (PgPilot's own runs, checks, findings and approvals). Connection settings come from an uncommitted `.env`.
