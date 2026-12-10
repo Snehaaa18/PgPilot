@@ -51,7 +51,7 @@ When a ticket needs a tool or library, compare a couple of options briefly, pick
 
 **Decided so far:** Python 3.12 managed with uv, and Postgres 16 in Docker Compose (one database, schemas raw, staging, marts and pgpilot).
 
-**Starting points, not yet decided:** FastMCP, dbt, scipy, statsmodels, PyMC. Demo data: the Olist Brazilian e-commerce dataset, replayed day by day by a data feed simulator.
+**Starting points, not yet decided:** FastMCP, dbt, scipy, statsmodels, PyMC. Demo data (decided): the Kiva microloans dataset, replayed day by day by a data feed simulator, with Indian government CSR spending data as a second real-world test.
 
 ## How we work
 
