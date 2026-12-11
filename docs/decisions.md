@@ -2,6 +2,22 @@
 
 Newest first. Each entry says what was decided, why, and what it rules out.
 
+## 2026-12-10: One Postgres database, separate schemas per layer
+
+**Decided:** Postgres 16 runs in Docker Compose. One database, `pgpilot`, holds four schemas: `raw` (data as it arrived), `staging` (cleaned by dbt), `marts` (tested, business-ready) and `pgpilot` (PgPilot's own runs, checks, findings and approvals). Connection settings come from an uncommitted `.env`.
+
+**Why:** Findings must point at the exact table and column they are about, and dbt reads raw and writes staging and marts. Within one database that is a plain cross-schema query. Separate databases would need dblink or foreign data wrappers. Schemas still keep the layers apart, and they get their own permissions, so the read-only role in PG-5 can be granted exactly what it should see. Docker Compose gives everyone the same Postgres version with one command.
+
+**Rules out:** a separate database per layer, and installing Postgres locally.
+
+## 2026-12-03: uv manages the Python project
+
+**Decided:** Use uv for the Python version, dependencies, virtual environment and lock file. Python 3.12.
+
+**Why:** One fast tool instead of several, and `uv.lock` makes every machine and CI install exactly the same versions, so statistical results can be compared between runs. It was already installed.
+
+**Rules out:** plain pip with requirements.txt, Poetry, conda.
+
 ## 2026-12-03: Expert mode planned for v2
 
 **Decided:** After v1, add an expert mode so data engineers and analysts can inspect the evidence behind findings, trace root causes, tune checks and run their own analyses. The DBA tools return there too.
